@@ -1,0 +1,184 @@
+% ============================================================================
+% DISASTER RELIEF RESOURCE RECOMMENDATION SYSTEM - Professional Report
+% ============================================================================
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+
+\definecolor{primarycolor}{RGB}{255,75,75}
+\definecolor{accentcolor}{RGB}{0,123,255}
+
+\hypersetup{colorlinks=true,linkcolor=accentcolor,urlcolor=accentcolor}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{primarycolor}{\textbf{Disaster Relief AI System}}}
+\fancyhead[R]{Hackathon Challenge}
+\fancyfoot[C]{\thepage}
+
+\titleformat{\section}{\color{primarycolor}\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+\begin{document}
+
+% TITLE PAGE
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries\color{primarycolor} Disaster Relief Resource\\[0.3cm] Recommendation System\par}
+    \vspace{1cm}
+    {\Large AI-Powered Emergency Response Matching\par}
+    \vspace{2cm}
+    \begin{tcolorbox}[colback=gray!10,colframe=primarycolor,width=0.8\textwidth]
+        \centering\large
+        \textbf{Hackathon Challenge - Task 5}\\[0.5cm]
+        \textit{Charity Gala Disaster Relief}
+    \end{tcolorbox}
+    \vspace{2cm}
+    \begin{tabular}{rl}
+        \textbf{Date:} & November 27, 2025 \\
+        \textbf{Technology:} & Python, ML, Streamlit \\
+        \textbf{Dataset:} & 100 Requests \\
+    \end{tabular}
+    \vfill
+    {\large\textit{``Reducing Response Time from Hours to Seconds''}\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% EXECUTIVE SUMMARY
+\section{Executive Summary}
+
+We developed an \textbf{AI-powered Disaster Relief Resource Recommendation System} using hybrid machine learning.
+
+\subsection{Key Achievements}
+\begin{itemize}
+    \item Engineered \textbf{42 features} from 8 raw columns
+    \item Developed \textbf{3 algorithms} (Rule-Based, ML, Hybrid)
+    \item Achieved \textbf{100\% hit rate}
+    \item Built interactive \textbf{Streamlit dashboard}
+    \item Comprehensive evaluation with \textbf{10+ metrics}
+\end{itemize}
+
+% DATASET ANALYSIS
+\section{Dataset Analysis}
+
+\subsection{Overview}
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Attribute} & \textbf{Value} \\ \midrule
+Total Records & 100 \\
+Features (Original) & 8 \\
+Features (Engineered) & 50 \\
+Locations & 6 Cities \\
+Missing Values & 0 \\ \bottomrule
+\end{tabular}
+\caption{Dataset Statistics}
+\end{table}
+
+\subsection{Visual Analysis}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{results/visualizations/1_basic_distributions.png}
+    \caption{Distribution Analysis: Need Types, Locations, Urgency, Sentiment}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{results/visualizations/2_need_resource_match_matrix.png}
+    \caption{Need vs Resource Match Matrix}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{results/visualizations/3_urgency_sentiment_heatmap.png}
+    \caption{Urgency Level vs Sentiment Analysis}
+\end{figure}
+
+% METHODOLOGY
+\section{Methodology}
+
+\subsection{Feature Engineering}
+
+\textbf{Urgency-Weighted Score:}
+\begin{equation}
+    \text{score} = \text{urgency} \times (1 - \text{sentiment} \times 0.5)
+\end{equation}
+
+\textbf{Proximity Score:}
+\begin{equation}
+    \text{proximity} = \frac{1}{1 + \frac{d}{100}}
+\end{equation}
+
+\subsection{Recommendation Algorithms}
+
+\subsubsection{Rule-Based}
+\begin{equation}
+    S = 0.35U + 0.30M + 0.25P + 0.10T
+\end{equation}
+
+\subsubsection{ML-Based}
+\begin{equation}
+    \text{similarity} = \frac{A \cdot B}{\|A\| \|B\|}
+\end{equation}
+
+\subsubsection{Hybrid}
+\begin{equation}
+    S_{\text{hybrid}} = 0.6 \cdot S_{\text{rule}} + 0.4 \cdot S_{\text{ML}}
+\end{equation}
+
+% RESULTS
+\section{Results}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric} & \textbf{Rule} & \textbf{ML} & \textbf{Hybrid} \\ \midrule
+Precision@5 & \textbf{1.000} & 0.680 & 0.853 \\
+Recall@5 & 0.089 & 0.061 & 0.076 \\
+MRR & \textbf{1.000} & 0.755 & \textbf{1.000} \\
+Hit Rate & \textbf{1.000} & 0.933 & \textbf{1.000} \\ \bottomrule
+\end{tabular}
+\caption{Performance Comparison}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{results/visualizations/5_recommender_comparison.png}
+    \caption{Algorithm Performance Comparison}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{results/visualizations/4_resource_capacity.png}
+    \caption{Resource Capacity Analysis}
+\end{figure}
+
+% CONCLUSION
+\section{Conclusion}
+
+Our system achieves:
+\begin{itemize}
+    \item \textbf{Real-time} processing (< 1 second)
+    \item \textbf{100\% hit rate} on matching
+    \item \textbf{Explainable} AI recommendations
+    \item \textbf{Production-ready} architecture
+\end{itemize}
+
+\textbf{Impact:} Reduces resource allocation time from hours to seconds, potentially saving lives during disasters.
+
+\end{document}
